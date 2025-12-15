@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AnimeWorld</title> 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('bgpic.jpg') no-repeat center center fixed; 
+    background-size: cover;
+    color: white;
+}
+
+
+nav {
+    background: rgba(0, 0, 30, 0.7);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    height: 60px;
+}
+
+nav .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #90caf9;   
+    cursor: default;
+    margin-right: 40px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #bbdefb;
+    font-weight: 600;
+    padding: 15px 10px;
+    
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #e3f2fd;
+    border-bottom: 3px solid #90caf9;
+}
+
+
+.hero {
+    text-align: center;
+    padding: 150px 20px;
+    background: url('bg2pic.jpg') no-repeat center center fixed;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #90caf9;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #e3f2fd;
+}
+.streaming-websites {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.streaming-websites h2 {
+    color: #90caf9;
+    margin-bottom: 20px;
+}
+
+.streaming-websites ul {
+    list-style: none;
+    padding: 0;
+}
+
+.streaming-websites ul li {
+    margin: 10px 0;
+}
+
+.streaming-websites ul li a {
+    color: #bbdefb;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.streaming-websites ul li a:hover {
+    color: #e3f2fd;
+}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">AnimeWorld</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="registration.html">Registration</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="watchlist.html">Watchlist</a></li>
+    </ul>
+</nav>
+
+
+<div class="hero">
+    <h1>Welcome to AnimeWorld</h1>
+    <p>Your ultimate destination for anime recommendations and streaming!</p>
+</div>
+
+
+<div class="streaming-websites">
+    <h2>Anime Streaming Websites Online</h2>
+    <ul>
+        <li><a href="https://www.crunchyroll.com" target="_blank">Crunchyroll</a></li>
+        <li><a href="https://www.funimation.com" target="_blank">Funimation</a></li>
+        <li><a href="https://www.netflix.com" target="_blank">Netflix</a></li>
+        <li><a href="https://www.hulu.com" target="_blank">Hulu</a></li>
+        <li><a href="https://www.anime-planet.com" target="_blank">Anime-Planet</a></li>
+    </ul>
+</div>
+
+</body>
+</html>

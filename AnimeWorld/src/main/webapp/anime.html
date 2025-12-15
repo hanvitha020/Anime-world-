@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Top 20 Anime 2025</title>
+<link rel="stylesheet" href="style.css" /> 
+<style>
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: white;
+    margin: 0;
+    padding-top: 60px; 
+  }
+  
+  nav {
+    background: rgba(0, 0, 30, 0.7);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    
+  }
+  
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 30px;
+    margin-left: 40px;
+  }
+  
+  nav ul li a {
+    text-decoration: none;
+    color: #bbdefb;
+    font-weight: 600;
+    padding: 15px 10px;
+    
+  }
+  
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #e3f2fd;
+    border-bottom: 3px solid #90caf9;
+    outline: none;
+  }
+  
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #90caf9;   
+    cursor: default;
+    white-space: nowrap;
+  }
+  
+ 
+  h1 {
+    text-align: center;
+    margin: 20px;
+  }
+  
+ 
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    padding: 0 10px 30px 10px;
+  }
+  .card {
+    background-color: #333;
+    width: 200px;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .title {
+    margin: 10px 0 5px 0;
+    font-weight: bold;
+  }
+  .desc {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+  }
+  button {
+    background-color: #7a43e9;
+    border: none;
+    color: white;
+    padding: 7px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #060606;
+  }
+  button.added {
+    background-color: green;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">AnimeWorld</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="anime.html">Anime</a></li>
+    <li><a href="registration.html">Registration</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+  </ul>
+</nav>
+
+<h1>Top Anime 2025</h1>
+<div class="container" id="container"></div>
+
+<script>
+  const animes = [
+    {title:"Celestial Saga",desc:"Epic celestial warriors defend the universe.","img":"celestial saga.jpg"},
+    {title:"Neo Tokyo Drift",desc:"Futuristic street racers in neon Tokyo.","img":"neo_tokyo_drift.jpg"},
+    {title:"Dreamweaver Chronicles",desc:"Mystical journeys through dreams.","img":"dreamweaver.jpg"},
+    {title:"Samurai Eclipse",desc:"Samurai quest during a world eclipse.","img":"samurai.jpg"},
+    {title:"Chrono Knights",desc:"Time-traveling knights protect the timeline.","img":"chronoknight.jpg"},
+    {title:"Skybound Hearts",desc:"Romantic sky pirate adventures.","img":"skybound.jpg"},
+    {title:"Mecha Beyond",desc:"Giant robots battle alien invaders.","img":"mechabeyond.jpg"},
+    {title:"Ghostlight Academy",desc:"Students uncover supernatural secrets.","img":"goshtlight.jpg"},
+    {title:"Phantom Pulse",desc:"Hacker fights a dystopian regime.","img":"phantompulse.jpg"},
+    {title:"Lunar Blossoms",desc:"Love and war beneath lunar flowers.","img":"lunarblossoms.jpg"},
+    {title:"Starbound Odyssey",desc:"Space explorers seek a new home.","img":"starboundodessy.jpg"},
+    {title:"Windblade Saga",desc:"Rogue ninja in shadow clans.","img":"windblade.jpg"},
+    {title:"Arcane Legends",desc:"Heroes wield ancient magic.","img":"arcanelegends.jpg"},
+    {title:"Dragonfire Reborn",desc:"Reborn dragons seek vengeance.","img":"dragonfire.jpg"},
+    {title:"Neon Samurai",desc:"Lone samurai in neon city.","img":"neonsamurai.jpg"},
+    {title:"Eclipse Defenders",desc:"Sun and moon guardians.","img":"eclipsedefender.jpg"},
+    {title:"Phantom Mirage",desc:"Illusions become real.","img":"phantommirage.jpg"},
+    {title:"Nova Frontier",desc:"Pioneers battle cosmic dangers.","img":"novafrontier.jpg"}
+  ];
+
+  const container = document.getElementById('container');
+  const watchlistKey = 'watchlist';
+
+  let watchlist = JSON.parse(localStorage.getItem(watchlistKey)) || [];
+
+  function isInWatchlist(title) {
+    return watchlist.some(item => item.title === title);
+  }
+
+  animes.forEach(anime => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const img = document.createElement('img');
+    img.src = anime.img;
+    img.alt = anime.title;
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = anime.title;
+
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.textContent = anime.desc;
+
+    const btn = document.createElement('button');
+
+    if (isInWatchlist(anime.title)) {
+      btn.classList.add('added');
+      btn.textContent = 'Added';
+    } else {
+      btn.textContent = 'Add';
+    }
+
+    btn.onclick = () => {
+      if (btn.classList.contains('added')) {
+        watchlist = watchlist.filter(item => item.title !== anime.title);
+        btn.classList.remove('added');
+        btn.textContent = 'Add';
+      } else {
+        watchlist.push(anime);
+        btn.classList.add('added');
+        btn.textContent = 'Added';
+      }
+      localStorage.setItem(watchlistKey, JSON.stringify(watchlist));
+    };
+
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(btn);
+
+    container.appendChild(card);
+  });
+</script>
+</body>
+</html>

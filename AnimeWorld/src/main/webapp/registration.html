@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Registration - AnimeWorld</title>
+<link rel="stylesheet" href="style.css" /> 
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #eeeeee;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding-top: 60px;
+  }
+  nav {
+    background: rgba(0, 0, 30, 0.7);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 30px;
+    margin-left: 40px;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #bbdefb;
+    font-weight: 600;
+    padding: 15px 10px;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #e3f2fd;
+    border-bottom: 3px solid #90caf9;
+    outline: none;
+  }
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #90caf9;   
+    cursor: default;
+  }
+  .registration-form {
+    background-color: #1f1f1f;
+    padding: 30px 40px;
+    border-radius: 10px;
+    width: 320px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #90caf9;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #333333;
+    color: #eee;
+    font-size: 1rem;
+    outline: none;
+  }
+  input::placeholder {
+    color: #bbb;
+  }
+  input:focus {
+    box-shadow: 0 0 8px #90caf9;
+    background-color: #2a2a2a;
+  }
+  button {
+    width: 100%;
+    background-color: #90caf9;
+    color: #121212;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #42a5f5;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #bbb;
+  }
+  .footer a {
+    color: #90caf9;
+    text-decoration: none;
+  }
+  .footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">AnimeWorld</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="anime.html">Anime</a></li>
+    <li><a href="registration.html">Registration</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+  </ul>
+</nav>
+
+<form class="registration-form" id="registrationForm" action="user.jsp" method="POST">
+  <h2>Register</h2>
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" placeholder="Enter username" required />
+
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" placeholder="Enter email" required />
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" placeholder="Enter password" required />
+
+  <button type="submit">Register</button>
+  <div class="footer">
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+</form>
+</body>
+</html>
